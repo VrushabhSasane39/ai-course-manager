@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Course Manager</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar" class="sidebar">
+    <div class="sidebar__brand">
+      <svg class="sidebar__logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+      </svg>
+      <span class="sidebar__name">CourseAI</span>
+    </div>
+
+    <ul class="sidebar__nav">
+      <li>
+        <a href="#dashboard" class="nav-link" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+          Dashboard
+        </a>
+      </li>
+      <li>
+        <a href="#courses" class="nav-link" data-page="courses">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          Courses
+        </a>
+      </li>
+      <li>
+        <a href="#plan" class="nav-link" data-page="plan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          Learning Plan
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar__footer">
+      <button id="btn-settings" class="sidebar__settings-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        Settings
+      </button>
+    </div>
+  </nav>
+
+  <!-- HAMBURGER (mobile) -->
+  <button id="btn-hamburger" class="hamburger" aria-label="Toggle sidebar">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- MAIN CONTENT -->
+  <main id="main" class="main">
+
+    <!-- DASHBOARD PAGE -->
+    <section id="page-dashboard" class="page">
+      <header class="page__header">
+        <h1>Dashboard</h1>
+      </header>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="dashboard-grid">
+        <div class="card" id="active-plan-summary">
+          <div class="card__header"><h2>Active Learning Plan</h2></div>
+          <div id="plan-summary-content"></div>
+        </div>
+        <div class="card" id="recent-courses-card">
+          <div class="card__header"><h2>Recent Courses</h2></div>
+          <div id="recent-courses-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES PAGE -->
+    <section id="page-courses" class="page">
+      <header class="page__header">
+        <h1>Course Library</h1>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center">
+          <label class="btn btn--secondary" title="Import courses from a .txt or .md file with a markdown table" style="cursor:pointer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Import from File
+            <input type="file" id="course-file-input" accept=".txt,.md,.csv" style="display:none" />
+          </label>
+          <button id="btn-add-course" class="btn btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Course
+          </button>
+        </div>
+      </header>
+
+      <div class="filter-bar">
+        <div class="filter-bar__search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="course-search" placeholder="Search courses..." />
+        </div>
+        <select id="filter-category" class="select">
+          <option value="">All Categories</option>
+        </select>
+        <select id="filter-difficulty" class="select">
+          <option value="">All Difficulties</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+        <select id="filter-status" class="select">
+          <option value="">All Statuses</option>
+          <option value="not_started">Not Started</option>
+          <option value="in_progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+        <select id="sort-courses" class="select">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="title">Title A–Z</option>
+          <option value="duration">Duration</option>
+        </select>
+      </div>
+
+      <div id="courses-grid" class="courses-grid"></div>
+      <div id="courses-empty" class="empty-state hidden">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <h3>No courses yet</h3>
+        <p>Add your first AI course to get started.</p>
+        <button class="btn btn--primary" onclick="App.Courses.openAddModal()">Add Course</button>
+      </div>
+    </section>
+
+    <!-- LEARNING PLAN PAGE -->
+    <section id="page-plan" class="page">
+      <header class="page__header">
+        <h1>Learning Plan</h1>
+        <div class="plan-header-actions" id="plan-header-actions">
+          <button id="btn-manual-plan" class="btn btn--secondary">Manual Plan</button>
+          <button id="btn-ai-plan" class="btn btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            Generate with AI
+          </button>
+        </div>
+      </header>
+
+      <div id="plan-view" class="hidden">
+        <div class="plan-meta card" id="plan-meta"></div>
+        <div id="plan-weeks" class="plan-weeks"></div>
+        <div class="plan-footer">
+          <button id="btn-delete-plan" class="btn btn--danger">Delete Plan</button>
+        </div>
+      </div>
+
+      <div id="plan-empty" class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <h3>No learning plan yet</h3>
+        <p>Create one manually or let AI build one from your courses.</p>
+        <div class="empty-state__actions">
+          <button class="btn btn--secondary" onclick="App.Plan.openManualModal()">Manual Plan</button>
+          <button class="btn btn--primary" onclick="App.Plan.openAIModal()">Generate with AI</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal" class="modal" role="dialog" aria-modal="true">
+      <button id="modal-close" class="modal__close" aria-label="Close">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- SCRIPTS (order matters) -->
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/claude.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
